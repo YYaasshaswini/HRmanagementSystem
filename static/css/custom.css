@@ -1,0 +1,203 @@
+/* Global Reset and Base Styling */
+:root {
+    --color-primary: #3498db; /* Blue */
+    --color-success: #2ecc71; /* Green */
+    --color-danger: #e74c3c; /* Red */
+    --color-warning: #f1c40f; /* Yellow */
+    --color-info: #1abc9c; /* Turquoise */
+    --color-dark: #34495e;
+    --color-light-bg: #f4f7fa;
+    --color-border: #ecf0f1;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--color-light-bg);
+    color: var(--color-dark);
+    margin: 0;
+}
+
+/* Layout */
+.container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Typography */
+h1, h2 {
+    color: var(--color-dark);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--color-dark);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.navbar .logo a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+.navbar .nav-links a {
+    color: var(--color-border);
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+.navbar .nav-links a:hover {
+    color: white;
+}
+.btn-logout {
+    background-color: var(--color-danger);
+    padding: 8px 12px !important;
+    border-radius: 4px;
+    margin-left: 30px !important;
+}
+
+/* Forms and Inputs */
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Buttons (General) */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s;
+    color: white !important;
+}
+.btn-primary { background-color: var(--color-primary); }
+.btn-success { background-color: var(--color-success); }
+.btn-danger { background-color: var(--color-danger); }
+.btn-warning { background-color: var(--color-warning); color: var(--color-dark) !important;}
+.btn-info { background-color: var(--color-info); }
+.btn-secondary { background-color: #95a5a6; }
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Alerts / Flash Messages */
+.alert {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+.alert-success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.alert-danger { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.alert-info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+
+/* Data Table */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+.data-table th, .data-table td {
+    border: 1px solid var(--color-border);
+    padding: 12px;
+    text-align: left;
+}
+.data-table th {
+    background-color: var(--color-primary);
+    color: white;
+}
+.data-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+.data-table .status-active { color: var(--color-success); font-weight: bold; }
+.data-table .status-on.leave { color: var(--color-warning); font-weight: bold; }
+
+/* Dashboard and Cards */
+.stats-grid {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.stat-card {
+    flex: 1;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--color-primary);
+}
+.stat-card h3 {
+    border: none;
+    padding-bottom: 0;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+.stat-card p {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--color-dark);
+}
+.stat-card .pending {
+    color: var(--color-danger);
+}
+
+/* Auth Card (Login) */
+.auth-card {
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Leave/Two-Column Layout */
+.two-column-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+    .navbar .nav-links {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .stats-grid {
+        flex-direction: column;
+    }
+    .two-column-layout {
+        grid-template-columns: 1fr;
+    }
+}

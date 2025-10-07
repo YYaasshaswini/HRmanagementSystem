@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Training & Development{% endblock %}
+
+{% block content %}
+<h1>Training & Development</h1>
+
+<p class="module-intro">
+    Manage the training calendar, track attendance, and issue completion certificates.
+</p>
+
+<h2>Training Calendar (Next 30 Days)</h2>
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>Session Name</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Advanced Python/Flask Workshop</td>
+            <td>2025-10-15</td>
+            <td>Upcoming</td>
+            <td><a href="#" class="btn-action approve">Enroll</a></td>
+        </tr>
+        <tr>
+            <td>Company Policy & Compliance</td>
+            <td>2025-10-01</td>
+            <td><span class="status-active">Completed</span></td>
+            <td><a href="#" class="btn-action info">View Certificate</a></td>
+        </tr>
+    </tbody>
+</table>
+
+<h2 class="mt-4">Resource Uploads</h2>
+<form action="#" method="POST" enctype="multipart/form-data" class="form-card">
+    <div class="form-group">
+        <label for="training_file">Upload Training Material (Video/PDF/PPT):</label>
+        <input type="file" id="training_file" name="training_file">
+    </div>
+    <div class="form-group">
+        <label for="session_name">Session Title:</label>
+        <input type="text" id="session_name" name="session_name">
+    </div>
+    <button type="submit" class="btn btn-success">Upload Resource</button>
+</form>
+{% endblock %}

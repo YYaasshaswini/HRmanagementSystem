@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Settings & Configuration{% endblock %}
+
+{% block content %}
+<h1>Settings & Configuration</h1>
+
+<p class="module-intro">
+    System-wide settings, company profile, and global configurations (Admin/HR access only).
+</p>
+
+<div class="tab-container">
+    <div class="tab-header">
+        <button class="btn btn-primary">Company Profile</button>
+        <button class="btn btn-secondary">Departments & Roles</button>
+        <button class="btn btn-secondary">Holiday Calendar</button>
+    </div>
+
+    <div class="tab-content">
+        <h2>Company Profile</h2>
+        <form action="#" method="POST" class="form-card">
+            <div class="form-group">
+                <label for="company_name">Company Name:</label>
+                <input type="text" id="company_name" value="GlobalTech HR" required>
+            </div>
+            <div class="form-group">
+                <label for="address">Address:</label>
+                <textarea id="address" rows="2">123 Corporate Ave, City, Country</textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Save Profile</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Helpdesk / Support{% endblock %}
+
+{% block content %}
+<h1>HR Helpdesk & Support</h1>
+
+<p class="module-intro">
+    Raise and track support tickets related to HR matters (payroll, benefits, documents).
+</p>
+
+<div class="two-column-layout">
+    <div class="column">
+        <h2>Raise a New Ticket</h2>
+        <form action="#" method="POST" class="form-card">
+            <div class="form-group">
+                <label for="subject">Subject:</label>
+                <input type="text" id="subject" name="subject" required>
+            </div>
+            <div class="form-group">
+                <label for="category">Category:</label>
+                <select id="category" name="category" required>
+                    <option>Payroll Query</option>
+                    <option>Document Request</option>
+                    <option>Benefits/Insurance</option>
+                    <option>Technical Issue</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="description">Details:</label>
+                <textarea id="description" name="description" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Ticket</button>
+        </form>
+    </div>
+
+    <div class="column">
+        <h2>My Open Tickets</h2>
+        <table class="data-table small">
+            <thead>
+                <tr>
+                    <th>Ticket ID</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#1001</td>
+                    <td>Missing September Payslip</td>
+                    <td><span class="status-on.leave">In Progress</span></td>
+                </tr>
+                <tr>
+                    <td>#0998</td>
+                    <td>Address Change Request</td>
+                    <td><span class="status-active">Resolved</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

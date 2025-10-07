@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Employee Management{% endblock %}
+
+{% block content %}
+<h1>Employee Management</h1>
+
+{% if current_user.role in ['Admin', 'HR'] %}
+    <a href="{{ url_for('employee_add') }}" class="btn btn-primary">Add New Employee</a>
+{% endif %}
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Dept.</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.role }}</td>
+            <td>{{ emp.department }}</td>
+            <td><span class="status-{{ emp.employment_status | lower }}">{{ emp.employment_status }}</span></td>
+            <td>
+                <a href="#" class="btn-action edit">Edit</a>
+                <a href="#" class="btn-action delete">Delete</a>
+                </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

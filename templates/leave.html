@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Leave Management{% endblock %}
+
+{% block content %}
+<h1>Leave Management</h1>
+
+<div class="two-column-layout">
+    <div class="column">
+        <h2>Submit New Request</h2>
+        <form method="POST" class="leave-form">
+            <div class="form-group">
+                <label for="leave_type">Leave Type:</label>
+                <select id="leave_type" name="leave_type" required>
+                    <option value="Casual Leave">Casual Leave</option>
+                    <option value="Sick Leave">Sick Leave</option>
+                    <option value="Paid Leave">Paid Leave</option>
+                </select>
+            </div>
+            <div class="form-group-inline">
+                <div class="form-group">
+                    <label for="start_date">Start Date:</label>
+                    <input type="date" id="start_date" name="start_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="end_date">End Date:</label>
+                    <input type="date" id="end_date" name="end_date" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="reason">Reason:</label>
+                <textarea id="reason" name="reason" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Request</button>
+        </form>
+    </div>
+
+    <div class="column">
+        <h2>My Leave History</h2>
+        <table class="data-table small">
+            </table>
+
+        {% if is_reviewer %}
+        <h2 class="mt-4">Pending Requests ({{ pending_requests | length }})</h2>
+        <table class="data-table small">
+            <thead>
+                <tr>
+                    <th>Employee</th>
+                    <th>Type</th>
+                    <th>Dates</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req, emp in pending_requests %}
+                <tr>
+                    <td>{{ emp.name }}</td>
+                    <td>{{ req.leave_type }}</td>
+                    <td>{{ req.start_date.strftime('%Y-%m-%d') }}</td>
+                    <td>
+                        <a href="{{ url_for('leave_action', id=req.id, action='approve') }}" class="btn-action approve">Approve</a>
+                        <a href="{{ url_for('leave_action', id=req.id, action='reject') }}" class="btn-action reject">Reject</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

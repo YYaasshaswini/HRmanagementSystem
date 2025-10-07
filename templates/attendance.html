@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Attendance Tracking{% endblock %}
+
+{% block content %}
+<h1>Daily Attendance</h1>
+<p>Employee: **{{ employee.name }}**</p>
+<p>Date: **{{ today.strftime('%Y-%m-%d') }}**</p>
+
+<div class="attendance-status">
+    {% if record %}
+        <p>Checked In: <span>{{ record.check_in.strftime('%H:%M:%S') if record.check_in else 'N/A' }}</span></p>
+        <p>Checked Out: <span>{{ record.check_out.strftime('%H:%M:%S') if record.check_out else 'N/A' }}</span></p>
+    {% else %}
+        <p>Status: Not yet checked in.</p>
+    {% endif %}
+</div>
+
+<form method="POST" class="attendance-form">
+    {% if not record or not record.check_in %}
+        <button type="submit" name="action" value="check_in" class="btn btn-success">Check In Now</button>
+    {% endif %}
+    
+    {% if record and record.check_in and not record.check_out %}
+        <button type="submit" name="action" value="check_out" class="btn btn-danger">Check Out Now</button>
+    {% endif %}
+</form>
+
+{% endblock %}

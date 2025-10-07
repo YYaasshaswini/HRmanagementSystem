@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Payroll Management{% endblock %}
+
+{% block content %}
+<h1>Payroll Management</h1>
+
+<p class="module-intro">
+    This module handles all salary processing, payslip generation, and payroll reporting.
+</p>
+
+<div class="two-column-layout">
+    <div class="column">
+        <h2>Generate Payslips</h2>
+        <form action="#" method="POST" class="form-card">
+            <div class="form-group">
+                <label for="payroll_month">Select Month:</label>
+                <input type="month" id="payroll_month" name="payroll_month" value="2025-09" required>
+            </div>
+            <div class="form-group">
+                <label for="department_filter">Filter by Department (Optional):</label>
+                <select id="department_filter" name="department_filter">
+                    <option value="all">All Departments</option>
+                    <option value="HR">HR</option>
+                    <option value="Engineering">Engineering</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Run Payroll Batch</button>
+        </form>
+    </div>
+
+    <div class="column">
+        <h2>Payroll Summaries</h2>
+        <table class="data-table small">
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Total Payout</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Sept 2025</td>
+                    <td>$$150,000</td>
+                    <td><span class="status-active">Processed</span></td>
+                    <td><a href="#" class="btn-action edit">View Report</a></td>
+                </tr>
+                <tr>
+                    <td>Oct 2025</td>
+                    <td>$$145,000</td>
+                    <td><span class="status-on.leave">Pending</span></td>
+                    <td><a href="#" class="btn-action approve">Calculate</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
