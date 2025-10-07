@@ -1,6 +1,64 @@
 {% extends "base.html" %}
 {% block title %}Settings & Configuration{% endblock %}
 
+{% block head %}
+<style>
+    /* Settings specific styles */
+    .module-intro {
+        color: #666;
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+
+    .tab-container {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        padding: 20px;
+    }
+
+    .tab-header {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--color-border);
+        padding-bottom: 10px;
+    }
+
+    .tab-header .btn {
+        border-radius: 20px;
+        padding: 8px 20px;
+    }
+
+    .tab-content {
+        padding: 20px 0;
+    }
+
+    .form-card {
+        max-width: 600px;
+    }
+
+    /* Form improvements */
+    textarea {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .tab-header {
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .tab-header .btn {
+            width: 100%;
+            margin-bottom: 5px;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <h1>Settings & Configuration</h1>
 

@@ -6,7 +6,7 @@ import os
 
 # Import configuration and models
 from config import Config
-from models import db, User, Employee, AttendanceRecord, LeaveRequest, EmployeeDocument
+from models import db, User, Employee, AttendanceRecord, LeaveRequest, EmployeeDocument, JobPosting, Candidate, PerformanceReview, TrainingProgram, TrainingRecord, SupportTicket, CompanySettings
 
 # --- Initialization ---
 app = Flask(__name__)
@@ -73,10 +73,51 @@ def logout():
 @app.route('/dashboard')
 @login_required
 def dashboard():
-    # Simple stats for the dashboard view
+    # Gather all stats for the dashboard
     employee_count = Employee.query.count()
     leave_pending = LeaveRequest.query.filter_by(status='Pending').count()
-    return render_template('dashboard.html', employee_count=employee_count, leave_pending=leave_pending)
+    
+    # Get today's attendance count
+    today = datetime.now().date()
+    attendance_count = AttendanceRecord.query.filter(
+        db.func.date(AttendanceRecord.check_in) == today
+    ).count()
+    
+    # Get active projects count (you may need to adjust this based on your actual model)
+    active_projects = 0  # Replace with actual query when you have a Projects model
+    
+    # Get recent activities (last 5)
+    recent_activities = []
+    
+    # Combine latest leave requests
+    recent_leaves = LeaveRequest.query.order_by(LeaveRequest.request_date.desc()).limit(3)
+    for leave in recent_leaves:
+        recent_activities.append({
+            'description': f"{leave.employee.name} requested {leave.leave_type} leave",
+            'timestamp': leave.request_date.strftime('%Y-%m-%d %H:%M'),
+            'icon': 'calendar'
+        })
+    
+    # Add recent attendance records
+    recent_attendance = AttendanceRecord.query.order_by(AttendanceRecord.check_in.desc()).limit(3)
+    for record in recent_attendance:
+        recent_activities.append({
+            'description': f"{record.employee.name} checked in",
+            'timestamp': record.check_in.strftime('%Y-%m-%d %H:%M'),
+            'icon': 'clock'
+        })
+    
+    # Sort activities by timestamp
+    recent_activities = sorted(recent_activities, 
+                             key=lambda x: datetime.strptime(x['timestamp'], '%Y-%m-%d %H:%M'),
+                             reverse=True)[:5]
+    
+    return render_template('dashboard.html',
+                         employee_count=employee_count,
+                         attendance_count=attendance_count,
+                         leave_pending=leave_pending,
+                         active_projects=active_projects,
+                         recent_activities=recent_activities)
 
 # --- 3. Module 1: Employee Management ---
 
@@ -309,23 +350,42 @@ def leave_action(id, action):
     
     return redirect(url_for('leave_management'))
 
-# --- 6. Other Modules (Placeholders) ---
-# Routes for payroll, recruitment, performance, training, reports, helpdesk, settings
-# will be added here following the same @app.route structure.
-
-# Example Recruitment Placeholder:
+# --- 6. Other Modules ---
 @app.route('/recruitment')
 @login_required
 def recruitment():
     # Add logic for JobPosting and Candidate tracking here
     return render_template('recruitment.html')
 
-# Example Payroll Placeholder:
 @app.route('/payroll')
 @login_required
 def payroll():
     # Add logic for generating payslips here
     return render_template('payroll.html')
+
+@app.route('/helpdesk')
+@login_required
+def helpdesk():
+    # Add logic for support tickets here
+    return render_template('helpdesk.html')
+
+@app.route('/reports')
+@login_required
+def reports():
+    # Add logic for generating reports here
+    return render_template('reports.html')
+
+@app.route('/settings')
+@login_required
+def settings():
+    # Add logic for company settings here
+    return render_template('settings.html')
+
+@app.route('/training')
+@login_required
+def training():
+    # Add logic for training programs here
+    return render_template('training.html')
 
 
 # --- Error Handlers ---

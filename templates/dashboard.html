@@ -1,28 +1,228 @@
 {% extends "base.html" %}
 {% block title %}Dashboard{% endblock %}
 
+{% block head %}
+<style>
+    /* Dashboard specific styles */
+    .welcome-section {
+        margin-bottom: 30px;
+    }
+    
+    .welcome-section h1 {
+        margin-bottom: 10px;
+    }
+    
+    .role-display {
+        font-size: 1.1em;
+        color: var(--color-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        flex: 1;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        border-left: 5px solid var(--color-primary);
+    }
+
+    .stat-card h3 {
+        border: none;
+        padding-bottom: 0;
+        margin-bottom: 5px;
+        font-size: 1.1em;
+    }
+
+    .stat-card p {
+        font-size: 2em;
+        font-weight: bold;
+        color: var(--color-dark);
+        margin: 10px 0;
+    }
+
+    .stat-card .pending {
+        color: var(--color-danger);
+    }
+    
+    .action-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+    }
+    
+    .action-card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        text-decoration: none;
+        color: var(--color-dark);
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .action-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    
+    .action-card i {
+        font-size: 2em;
+        color: var(--color-primary);
+        margin-bottom: 10px;
+        display: block;
+    }
+    
+    .activity-list {
+        margin-top: 20px;
+    }
+    
+    .activity-item {
+        display: flex;
+        align-items: start;
+        padding: 15px;
+        border-bottom: 1px solid var(--color-border);
+        background: white;
+        margin-bottom: 10px;
+        border-radius: 4px;
+    }
+    
+    .activity-item i {
+        color: var(--color-primary);
+        margin-right: 15px;
+        margin-top: 3px;
+    }
+    
+    .activity-content {
+        flex: 1;
+    }
+    
+    .activity-text {
+        margin: 0;
+        color: var(--color-dark);
+    }
+    
+    .activity-time {
+        font-size: 0.85em;
+        color: #666;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+    }
+    
+    .empty-state i {
+        font-size: 3em;
+        color: var(--color-border);
+        margin-bottom: 10px;
+    }
+    
+    @media (max-width: 768px) {
+        .action-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .action-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .activity-item {
+            flex-direction: column;
+        }
+        
+        .activity-item i {
+            margin-bottom: 10px;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<h1>Welcome, {{ current_user.username }}!</h1>
-<p class="role-display">Your Role: <span>{{ current_user.role }}</span></p>
-
-<div class="stats-grid">
-    <div class="stat-card">
-        <h3>Total Employees</h3>
-        <p>{{ employee_count }}</p>
-    </div>
-    <div class="stat-card">
-        <h3>Pending Leave</h3>
-        <p class="pending">{{ leave_pending }}</p>
-    </div>
+<div class="container">
+    <div class="welcome-section">
+        <h1><i class="fas fa-tachometer-alt"></i> Welcome, {{ current_user.username }}!</h1>
+        <p class="role-display"><i class="fas fa-user-tag"></i> Your Role: <span class="badge">{{ current_user.role }}</span></p>
     </div>
 
-{% if current_user.role == 'Admin' or current_user.role == 'HR' %}
-    <div class="quick-links">
-        <h2>Quick Actions</h2>
-        <a href="{{ url_for('employee_add') }}" class="btn btn-success">Add New Employee</a>
-        <a href="{{ url_for('leave_management') }}" class="btn btn-warning">Review Leave</a>
-        <a href="{{ url_for('recruitment') }}" class="btn btn-info">Recruitment Console</a>
+    <div class="stats-grid">
+        <div class="stat-card" style="border-left-color: var(--color-primary);">
+            <h3><i class="fas fa-users"></i> Total Employees</h3>
+            <p>{{ employee_count }}</p>
+        </div>
+        <div class="stat-card" style="border-left-color: var(--color-warning);">
+            <h3><i class="fas fa-clock"></i> Present Today</h3>
+            <p>{{ attendance_count|default(0) }}</p>
+        </div>
+        <div class="stat-card" style="border-left-color: var(--color-danger);">
+            <h3><i class="fas fa-calendar"></i> Pending Leave</h3>
+            <p class="pending">{{ leave_pending }}</p>
+        </div>
+        <div class="stat-card" style="border-left-color: var(--color-success);">
+            <h3><i class="fas fa-check-circle"></i> Active Projects</h3>
+            <p>{{ active_projects|default(0) }}</p>
+        </div>
     </div>
-{% endif %}
 
+    {% if current_user.role == 'Admin' or current_user.role == 'HR' %}
+    <div class="quick-actions">
+        <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+        <div class="action-grid">
+            <a href="{{ url_for('employee_add') }}" class="action-card">
+                <i class="fas fa-user-plus"></i>
+                <span>Add Employee</span>
+            </a>
+            <a href="{{ url_for('attendance') }}" class="action-card">
+                <i class="fas fa-clock"></i>
+                <span>Mark Attendance</span>
+            </a>
+            <a href="{{ url_for('leave_management') }}" class="action-card">
+                <i class="fas fa-calendar-plus"></i>
+                <span>Review Leave</span>
+            </a>
+            <a href="{{ url_for('recruitment') }}" class="action-card">
+                <i class="fas fa-briefcase"></i>
+                <span>Recruitment</span>
+            </a>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Recent Activity -->
+    <div class="recent-activity">
+        <h2><i class="fas fa-history"></i> Recent Activity</h2>
+        <div class="activity-list">
+            {% if recent_activities %}
+                {% for activity in recent_activities %}
+                <div class="activity-item">
+                    <i class="fas fa-{{ activity.icon|default('circle') }}"></i>
+                    <div class="activity-content">
+                        <p class="activity-text">{{ activity.description }}</p>
+                        <span class="activity-time">{{ activity.timestamp }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <p>No recent activity to show</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
 {% endblock %}

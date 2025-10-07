@@ -1,6 +1,64 @@
 {% extends "base.html" %}
 {% block title %}Helpdesk / Support{% endblock %}
 
+{% block head %}
+<style>
+    /* Helpdesk specific styles */
+    .module-intro {
+        color: #666;
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+
+    .form-card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    .data-table.small {
+        font-size: 0.9em;
+    }
+
+    .data-table.small th,
+    .data-table.small td {
+        padding: 8px;
+    }
+
+    /* Ticket status colors */
+    .status-new {
+        color: var(--color-primary);
+    }
+
+    .status-inprogress {
+        color: var(--color-warning);
+    }
+
+    .status-resolved {
+        color: var(--color-success);
+    }
+
+    /* Form improvements */
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .two-column-layout {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-card {
+            margin-bottom: 30px;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <h1>HR Helpdesk & Support</h1>
 

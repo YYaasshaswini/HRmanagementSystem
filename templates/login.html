@@ -1,6 +1,33 @@
 {% extends "base.html" %}
 {% block title %}Login{% endblock %}
 
+{% block head %}
+<style>
+    /* Auth Card (Login) */
+    .auth-card {
+        max-width: 400px;
+        margin: 50px auto;
+        padding: 30px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .auth-card h2 {
+        margin-bottom: 20px;
+        text-align: center;
+        color: var(--color-dark);
+    }
+    
+    .auth-card .btn {
+        width: 100%;
+        margin-top: 10px;
+        padding: 12px;
+        font-size: 1.1em;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="auth-card">
     <h2>Login to HRMS</h2>

@@ -1,20 +1,53 @@
 /* Global Reset and Base Styling */
 :root {
-    --color-primary: #3498db; /* Blue */
-    --color-success: #2ecc71; /* Green */
-    --color-danger: #e74c3c; /* Red */
-    --color-warning: #f1c40f; /* Yellow */
-    --color-info: #1abc9c; /* Turquoise */
+    --color-primary: #3498db;
+    --color-success: #2ecc71;
+    --color-danger: #e74c3c;
+    --color-warning: #f1c40f;
+    --color-info: #1abc9c;
     --color-dark: #34495e;
     --color-light-bg: #f4f7fa;
     --color-border: #ecf0f1;
+    
+    /* New Gradient Colors */
+    --gradient-1: linear-gradient(135deg, #6B73FF 0%, #000DFF 100%);
+    --gradient-2: linear-gradient(135deg, #43CBFF 0%, #9708CC 100%);
+    --gradient-3: linear-gradient(135deg, #F6D242 0%, #FF52E5 100%);
+    --gradient-4: linear-gradient(135deg, #69FF97 0%, #00E4FF 100%);
+    
+    /* Box Shadow */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 8px rgba(0,0,0,0.12);
+    --shadow-lg: 0 8px 16px rgba(0,0,0,0.15);
+    
+    /* Glass Effect */
+    --glass-bg: rgba(255, 255, 255, 0.9);
+    --glass-border: rgba(255, 255, 255, 0.2);
 }
 
 body {
     font-family: Arial, sans-serif;
-    background-color: var(--color-light-bg);
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background-attachment: fixed;
     color: var(--color-dark);
     margin: 0;
+    min-height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(54, 89, 219, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 80% 50%, rgba(242, 97, 109, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 40% 80%, rgba(101, 219, 168, 0.1) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: -1;
 }
 
 /* Layout */
@@ -22,9 +55,48 @@ body {
     padding: 20px;
     max-width: 1200px;
     margin: 20px auto;
+    background: var(--glass-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+}
+
+/* Modern Card Styles */
+.card {
     background: white;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, white 0%, #f8f9fa 100%);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Gradient Cards */
+.gradient-card-1 {
+    background: var(--gradient-1);
+    color: white;
+}
+
+.gradient-card-2 {
+    background: var(--gradient-2);
+    color: white;
+}
+
+.gradient-card-3 {
+    background: var(--gradient-3);
+    color: white;
+}
+
+.gradient-card-4 {
+    background: var(--gradient-4);
+    color: white;
 }
 
 /* Typography */
@@ -67,6 +139,55 @@ h1, h2 {
     margin-left: 30px !important;
 }
 
+/* Modern UI Components */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: var(--shadow-md);
+}
+
+.hover-lift {
+    transition: transform 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-3px);
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.grid-auto-fit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+}
+
+.badge-primary { background: var(--gradient-1); color: white; }
+.badge-success { background: var(--gradient-4); color: white; }
+.badge-warning { background: var(--gradient-3); color: white; }
+.badge-danger { background: var(--gradient-2); color: white; }
+
 /* Forms and Inputs */
 .form-group {
     margin-bottom: 15px;
@@ -95,9 +216,22 @@ h1, h2 {
     transition: background-color 0.3s;
     color: white !important;
 }
-.btn-primary { background-color: var(--color-primary); }
-.btn-success { background-color: var(--color-success); }
-.btn-danger { background-color: var(--color-danger); }
+.btn-primary { 
+    background: var(--gradient-1);
+    box-shadow: var(--shadow-sm);
+}
+.btn-success { 
+    background: var(--gradient-4);
+    box-shadow: var(--shadow-sm);
+}
+.btn-danger { 
+    background: var(--gradient-2);
+    box-shadow: var(--shadow-sm);
+}
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
 .btn-warning { background-color: var(--color-warning); color: var(--color-dark) !important;}
 .btn-info { background-color: var(--color-info); }
 .btn-secondary { background-color: #95a5a6; }
@@ -184,6 +318,75 @@ h1, h2 {
     gap: 30px;
 }
 
+/* Footer styles */
+.footer {
+    background-color: var(--color-dark);
+    color: white;
+    padding: 20px 0;
+    margin-top: 50px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+.footer p {
+    margin: 5px 0;
+}
+
+.badge {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.9em;
+}
+
+/* Icon styles */
+.fas {
+    margin-right: 5px;
+}
+
+/* Flash message improvements */
+.flash-messages {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    max-width: 300px;
+}
+
+.alert {
+    margin-bottom: 10px;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Attendance specific styles */
+.attendance-status {
+    background-color: var(--color-light-bg);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.status-pending {
+    color: var(--color-warning);
+}
+
+.attendance-history {
+    margin-top: 30px;
+}
+
 @media (max-width: 768px) {
     .navbar {
         flex-direction: column;
@@ -199,5 +402,22 @@ h1, h2 {
     }
     .two-column-layout {
         grid-template-columns: 1fr;
+    }
+    .flash-messages {
+        top: auto;
+        bottom: 20px;
+        right: 20px;
+        left: 20px;
+        max-width: none;
+    }
+    
+    .navbar .nav-links a {
+        margin: 5px;
+    }
+    
+    .btn-logout {
+        margin: 10px 0 !important;
+        display: block;
+        text-align: center;
     }
 }

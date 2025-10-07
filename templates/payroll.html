@@ -1,6 +1,70 @@
 {% extends "base.html" %}
 {% block title %}Payroll Management{% endblock %}
 
+{% block head %}
+<style>
+    /* Payroll specific styles */
+    .module-intro {
+        color: #666;
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+
+    .form-card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .data-table.small {
+        font-size: 0.9em;
+    }
+
+    .data-table.small th,
+    .data-table.small td {
+        padding: 8px;
+    }
+
+    .btn-action {
+        padding: 5px 10px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 0.9em;
+        margin-right: 5px;
+    }
+
+    .btn-action.edit {
+        background-color: var(--color-info);
+        color: rgb(16, 11, 60);
+    }
+
+    .btn-action.approve {
+        background-color: var(--color-success);
+        color: white;
+    }
+
+    /* Month picker styling */
+    input[type="month"] {
+        padding: 8px;
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        font-size: 1em;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .two-column-layout {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-card {
+            margin-bottom: 30px;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <h1>Payroll Management</h1>
 
@@ -40,7 +104,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
+                <tr></tr>
                     <td>Sept 2025</td>
                     <td>$$150,000</td>
                     <td><span class="status-active">Processed</span></td>
@@ -56,4 +120,4 @@
         </table>
     </div>
 </div>
-{% endblock %}
+

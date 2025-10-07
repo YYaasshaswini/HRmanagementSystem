@@ -1,6 +1,65 @@
 {% extends "base.html" %}
 {% block title %}Employee Management{% endblock %}
 
+{% block head %}
+<style>
+    /* Employee Management specific styles */
+    .btn-action {
+        padding: 5px 10px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 0.9em;
+        margin-right: 5px;
+    }
+
+    .btn-action.edit {
+        background-color: var(--color-warning);
+        color: var(--color-dark);
+    }
+
+    .btn-action.delete {
+        background-color: var(--color-danger);
+        color: white;
+    }
+
+    .status-active {
+        color: var(--color-success);
+        font-weight: bold;
+    }
+
+    .status-inactive {
+        color: var(--color-danger);
+        font-weight: bold;
+    }
+
+    .status-leave {
+        color: var(--color-warning);
+        font-weight: bold;
+    }
+
+    /* Add spacing between action button and table */
+    .btn.btn-primary {
+        margin-bottom: 20px;
+        display: inline-block;
+    }
+
+    /* Make table more responsive */
+    @media (max-width: 768px) {
+        .data-table {
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .btn-action {
+            display: block;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <h1>Employee Management</h1>
 

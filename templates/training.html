@@ -1,6 +1,80 @@
 {% extends "base.html" %}
 {% block title %}Training & Development{% endblock %}
 
+{% block head %}
+<style>
+    /* Training specific styles */
+    .module-intro {
+        color: #666;
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+
+    .btn-action {
+        padding: 5px 10px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 0.9em;
+        margin-right: 5px;
+    }
+
+    .btn-action.approve {
+        background-color: var(--color-success);
+        color: white;
+    }
+
+    .btn-action.info {
+        background-color: var(--color-info);
+        color: white;
+    }
+
+    .form-card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-top: 20px;
+    }
+
+    .mt-4 {
+        margin-top: 2rem;
+    }
+
+    /* File upload styling */
+    input[type="file"] {
+        padding: 10px;
+        border: 2px dashed var(--color-border);
+        border-radius: 4px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Status colors */
+    .status-completed {
+        color: var(--color-success);
+    }
+
+    .status-upcoming {
+        color: var(--color-warning);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .data-table {
+            display: block;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        .btn-action {
+            display: block;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <h1>Training & Development</h1>
 

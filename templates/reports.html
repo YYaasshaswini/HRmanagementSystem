@@ -1,6 +1,78 @@
 {% extends "base.html" %}
 {% block title %}Reports & Analytics{% endblock %}
 
+{% block head %}
+<style>
+    /* Reports specific styles */
+    .module-intro {
+        color: #666;
+        font-size: 1.1em;
+        margin-bottom: 30px;
+    }
+
+    .form-card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .data-table.small {
+        font-size: 0.9em;
+    }
+
+    .data-table.small th,
+    .data-table.small td {
+        padding: 8px;
+    }
+
+    /* Date range inputs */
+    .form-group input[type="date"] {
+        width: calc(50% - 20px);
+        display: inline-block;
+    }
+
+    /* Button group */
+    .btn-group {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn-group .btn {
+        flex: 1;
+    }
+
+    /* Chart placeholders */
+    .chart-container {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-top: 20px;
+        min-height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px dashed var(--color-border);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .two-column-layout {
+            grid-template-columns: 1fr;
+        }
+        
+        .form-card {
+            margin-bottom: 30px;
+        }
+        
+        .btn-group {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <h1>Reports & Analytics</h1>
 

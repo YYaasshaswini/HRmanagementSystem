@@ -1,14 +1,100 @@
 {% extends "base.html" %}
 {% block title %}Recruitment Management{% endblock %}
 
+{% block head %}
+<style>
+    /* Recruitment specific styles */
+    .quick-links {
+        margin: 20px 0;
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .quick-links .btn {
+        padding: 20px 30px;
+        font-size: 1.1em;
+        flex: 1;
+        min-width: 200px;
+        text-align: center;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        box-shadow: var(--shadow-md);
+        backdrop-filter: blur(5px);
+        border: 1px solid var(--glass-border);
+    }
+
+    .quick-links .btn-create-job {
+        background: var(--gradient-3);
+        color: white !important;
+    }
+
+    .quick-links .btn-view-candidates {
+        background: var(--gradient-2);
+        color: white !important;
+    }
+
+    .quick-links .btn:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .job-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .job-card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .job-card h3 {
+        margin-top: 0;
+        color: var(--color-primary);
+    }
+
+    /* Status indicators */
+    .status-open {
+        color: var(--color-success);
+    }
+
+    .status-closed {
+        color: var(--color-danger);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .quick-links {
+            flex-direction: column;
+        }
+        
+        .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <h1>Recruitment Management</h1>
 
 <p>This module handles Job Posting, Candidate Shortlisting, and Interview Scheduling.</p>
 
 <div class="quick-links">
-    <a href="#" class="btn btn-info">Create New Job Post</a>
-    <a href="#" class="btn btn-secondary">View Candidates</a>
+    <a href="#" class="btn btn-create-job">
+        <i class="fas fa-plus-circle"></i>
+        Create New Job Post
+    </a>
+    <a href="#" class="btn btn-view-candidates">
+        <i class="fas fa-users"></i>
+        View Candidates
+    </a>
 </div>
 
 <h2>Open Jobs (Placeholder)</h2>
