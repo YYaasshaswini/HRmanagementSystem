@@ -363,6 +363,11 @@ def payroll():
     # Add logic for generating payslips here
     return render_template('payroll.html')
 
+@app.route('/performance')
+def performance():
+    return render_template('performance.html')
+
+
 @app.route('/helpdesk')
 @login_required
 def helpdesk():
